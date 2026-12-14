@@ -1,0 +1,67 @@
+1
+00:00:04,700 --> 00:00:10,490
+A rally car leaves the ground beside a crowd. Keep the mask on that one car, then explain the danger.
+
+2
+00:00:10,890 --> 00:00:13,020
+Everything here is a still from the paper.
+
+3
+00:00:13,920 --> 00:00:17,940
+A gas station. The prompt: a black car collides with a blue fuel pump.
+
+4
+00:00:18,340 --> 00:00:21,440
+Green is the true anomaly track; red is a distractor.
+
+5
+00:00:21,940 --> 00:00:28,800
+Sa2VA-InternVL3-14B describes the crash plausibly, but tracks a different vehicle.
+
+6
+00:00:29,300 --> 00:00:32,010
+Described right. Tracked the wrong car.
+
+7
+00:00:32,910 --> 00:00:37,010
+The ground truth stays with one SUV and answers four questions.
+
+8
+00:00:37,410 --> 00:00:42,660
+Who: a black SUV. What and where: it hits the pump and rolls over, at a gas station.
+
+9
+00:00:43,060 --> 00:00:46,660
+Why: a safe refuelling stop now risks fuel leaks and fire.
+
+10
+00:00:47,560 --> 00:00:51,590
+The overview runs the same chain: one identity-consistent mask track first.
+
+11
+00:00:51,990 --> 00:00:58,090
+Then instance, event and scene: what it is, what happens where, and why it is dangerous.
+
+12
+00:00:58,990 --> 00:01:07,170
+1,118 videos, 1,454 tracks, 202,438 masks; 49 event and 45 scene categories.
+
+13
+00:01:08,070 --> 00:01:14,130
+Six models find most anomalies; recall runs from 89.28 to 98.29.
+
+14
+00:01:14,530 --> 00:01:20,880
+The full time span is harder: the best tIoU is 79.20, from a different model.
+
+15
+00:01:21,780 --> 00:01:27,580
+With the true caption, every model segments better, by 11.82 J&F on average.
+
+16
+00:01:27,980 --> 00:01:33,850
+Yet the best reaches only 55.83. Right words alone do not ground the instance.
+
+17
+00:01:34,850 --> 00:01:38,040
+Name the anomaly, and keep track of that same instance.

@@ -1,0 +1,59 @@
+1
+00:00:04,700 --> 00:00:08,900
+Three radiologists box the same lesion. Each box is reasonable.
+
+2
+00:00:09,300 --> 00:00:12,890
+SAM returns three different masks, and one of them misses the lesion.
+
+3
+00:00:13,390 --> 00:00:19,080
+The title says it: flaws can be applause. The same sensitivity can model ambiguity on purpose.
+
+4
+00:00:19,980 --> 00:00:25,030
+A box around two cars, moved by five pixels. SAM returns fragments.
+
+5
+00:00:25,430 --> 00:00:29,450
+And some objects have more than one right answer: one car, the other, or both.
+
+6
+00:00:29,850 --> 00:00:34,740
+Four radiologists, four labels; one says there is no lesion at all.
+
+7
+00:00:35,240 --> 00:00:37,590
+Which mask is right? All of them.
+
+8
+00:00:38,490 --> 00:00:42,770
+A-SAM treats the prompt and the object embedding as distributions, not points.
+
+9
+00:00:43,170 --> 00:00:52,800
+A prompt generation network, PGN, samples prompt embeddings. An image generation network, IGN, samples object embeddings at different granularities.
+
+10
+00:00:53,200 --> 00:00:58,430
+In training, posterior networks see the ground truth and pull the priors toward it with a KL term.
+
+11
+00:00:58,830 --> 00:01:06,460
+Each draw goes through SAM's frozen mask decoder; multi-scale masks are blended with learned weights. One draw, one plausible mask.
+
+12
+00:01:07,360 --> 00:01:13,590
+Same inputs, as published: shifted boxes give fragments; A-SAM's samples cover the expert labels.
+
+13
+00:01:14,490 --> 00:01:22,400
+On LIDC, A-SAM reaches 0.717 HM-IoU. The best baseline reaches 0.401.
+
+14
+00:01:22,800 --> 00:01:28,690
+Remove object ambiguity or posterior distillation, and it falls to about 0.39.
+
+15
+00:01:29,690 --> 00:01:33,520
+SAM's prompt sensitivity, turned into controllable ambiguity.

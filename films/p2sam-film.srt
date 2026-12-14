@@ -1,0 +1,55 @@
+1
+00:00:04,700 --> 00:00:08,320
+In medical images, a boundary is often a judgement call.
+
+2
+00:00:08,820 --> 00:00:18,420
+Four radiologists label the same CT slice. Three draw different boundaries; the fourth sees no lesion, which also counts as a valid diagnosis.
+
+3
+00:00:19,320 --> 00:00:26,450
+A brain MRI carries three labels, built by merging tumour sub-regions. Same scan, three plausible extents.
+
+4
+00:00:26,950 --> 00:00:28,190
+Where does the tumour end?
+
+5
+00:00:29,090 --> 00:00:34,800
+Multi-expert labels are expensive, so there are few. Probabilistic models usually need many.
+
+6
+00:00:35,200 --> 00:00:41,450
+P²SAM is trained on 500 LIDC samples, about 5.5% of the dataset.
+
+7
+00:00:42,350 --> 00:00:51,000
+No hand-drawn box. A small prompt generator predicts a distribution, a mean and a spread, over a 256-dimensional prompt.
+
+8
+00:00:51,400 --> 00:00:55,690
+Each sampled prompt makes the adapted SAM draw a different, plausible boundary.
+
+9
+00:00:56,090 --> 00:01:00,410
+SAM is first adapted with LoRA, then frozen while the prompt generator trains.
+
+10
+00:01:00,810 --> 00:01:05,570
+Diversity-aware assembling combines SAM's multi-scale masks into one mask per draw.
+
+11
+00:01:06,470 --> 00:01:12,950
+Same inputs, outputs as published. P²SAM's samples vary the way the expert labels vary.
+
+12
+00:01:13,850 --> 00:01:23,650
+With 500 samples, P²SAM reaches 0.919 Dmax. The best baseline, given all samples, reaches 0.814.
+
+13
+00:01:24,050 --> 00:01:31,010
+Each part helps on its own. Together they lift adapted SAM from 0.705 to 0.919.
+
+14
+00:01:32,010 --> 00:01:34,920
+One prompt distribution, many plausible boundaries.

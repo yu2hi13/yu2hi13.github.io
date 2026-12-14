@@ -1,0 +1,51 @@
+1
+00:00:04,700 --> 00:00:08,840
+Which object is anomalous, and which pixels belong to it as it moves?
+
+2
+00:00:09,440 --> 00:00:17,950
+Frame-level methods flag the whole frame; object-level methods draw a box. TAO goes finer: the object's pixels, tracked through the video.
+
+3
+00:00:18,850 --> 00:00:27,680
+UCSD Ped2, a campus walkway. A cart drives in, then a cyclist. The dataset marks both pixel by pixel: the ground truth.
+
+4
+00:00:28,580 --> 00:00:33,280
+An object-level detector boxes every object and scores it from pose and depth.
+
+5
+00:00:33,780 --> 00:00:37,460
+Boxes above a threshold are candidates, and many are false alarms.
+
+6
+00:00:37,960 --> 00:00:44,490
+So boxes are filtered over time: a box keeps its label only if it overlaps the same object in three of the five neighbouring frames.
+
+7
+00:00:44,990 --> 00:00:56,430
+Surviving boxes and their centres become SAM 2 prompts every few frames, and the masks propagate through the video. SAM 2 stays frozen; only the scorer is fine-tuned.
+
+8
+00:00:57,330 --> 00:01:03,220
+Without the filtering, SAM 2 drifts: redundant prompts pile up, and Pixel-F1 falls toward zero.
+
+9
+00:01:04,120 --> 00:01:10,400
+Five frames in order on that walkway. Ground truth is on top, TAO is in the middle, and DRAEM is below.
+
+10
+00:01:11,300 --> 00:01:17,940
+On Ped2, Pixel-F1 is 64.1; the best adapted image detector reaches 11.2.
+
+11
+00:01:18,440 --> 00:01:27,500
+Object-level scores reach 83.6 and 93.2, above the prior best of 74.0 and 91.2.
+
+12
+00:01:28,100 --> 00:01:36,170
+Video tracking lifts Pixel-F1 from 33.0 to 52.2; filtering brings it to 64.1.
+
+13
+00:01:37,170 --> 00:01:41,410
+Which object, and which pixels: a filtered box prompt is enough to track the answer.

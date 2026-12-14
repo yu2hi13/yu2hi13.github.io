@@ -1,0 +1,67 @@
+1
+00:00:04,600 --> 00:00:08,170
+A rider and a horse clear a fence. Watch both of them.
+
+2
+00:00:08,520 --> 00:00:12,240
+Can a model answer correctly, and still lose track of the object?
+
+3
+00:00:12,840 --> 00:00:15,320
+Dyn-Bench sets two exams on this one shot.
+
+4
+00:00:15,720 --> 00:00:19,050
+In words: how does the distance between the woman and the horse change?
+
+5
+00:00:19,350 --> 00:00:21,730
+It doesn't. She is mounted on the horse.
+
+6
+00:00:22,230 --> 00:00:26,030
+In pixels: which are the rider, which are the horse, in every frame.
+
+7
+00:00:26,630 --> 00:00:32,380
+Stacked over time, the masks become a trace. Sliced through time, they never come apart.
+
+8
+00:00:33,180 --> 00:00:40,860
+A thousand videos get this treatment, hand-picked from 38,000: 7,000 questions, 3,000 grounding targets.
+
+9
+00:00:41,760 --> 00:00:44,250
+Seven region-level models sit both exams.
+
+10
+00:00:44,550 --> 00:00:51,680
+The best reasoner is only fifth on grounding. The best grounder, sixth at reasoning. No model keeps both.
+
+11
+00:00:52,480 --> 00:00:55,790
+The fix is evidence. First, spatial.
+
+12
+00:00:56,190 --> 00:01:03,860
+From raw video, Qwen3-VL-8B says this snowboarder keeps getting closer. From masked frames alone, the same mistake.
+
+13
+00:01:04,260 --> 00:01:12,400
+Fuse frames with masks, and it answers right: closer, then farther. Benchmark-wide, 53.8 becomes 57.1.
+
+14
+00:01:13,200 --> 00:01:18,410
+Then, temporal: a textual map of where things are and how fast they move, moment by moment.
+
+15
+00:01:18,810 --> 00:01:28,880
+When will the white car catch the man? From video, GPT-4o says 7.6 seconds. With the map: 3.77. The truth is 4.
+
+16
+00:01:29,880 --> 00:01:36,670
+Answering is one skill. Keeping track is another. Dyn-Bench measures both, and shows the way across: where, and when.
+
+17
+00:01:37,370 --> 00:01:42,060
+Thinking in Dynamics. Dyn-Bench, CVPR 2026.

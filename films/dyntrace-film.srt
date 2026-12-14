@@ -1,0 +1,71 @@
+1
+00:00:04,700 --> 00:00:08,230
+A cyclist rides across the frame, and the camera moves with him.
+
+2
+00:00:08,630 --> 00:00:14,050
+Blue marks the tracked rider, red his own motion. Which way did he move, relative to the camera?
+
+3
+00:00:14,850 --> 00:00:19,070
+From raw frames alone, the baseline answers: right, and farther away.
+
+4
+00:00:19,470 --> 00:00:24,960
+The truth is the opposite: left, and slightly closer. The baseline assumed a still camera.
+
+5
+00:00:25,460 --> 00:00:27,670
+Is the camera moving, or the object?
+
+6
+00:00:28,570 --> 00:00:34,150
+Two failure modes. Source confusion: a static car seems to move, because the camera does.
+
+7
+00:00:34,550 --> 00:00:38,950
+And trace loss: sampled frames leave gaps, and attention drifts.
+
+8
+00:00:39,850 --> 00:00:47,270
+DynTrace tracks the moving objects first, lifts them into one world frame, removes the camera's share, and reprojects each path.
+
+9
+00:00:47,670 --> 00:00:50,390
+Blue is the object, red where it is really heading.
+
+10
+00:00:50,790 --> 00:00:55,320
+Same question, now answered correctly. No retraining; only better evidence.
+
+11
+00:00:56,220 --> 00:00:59,620
+Each time window is also written out as a Dynamic Trace Graph.
+
+12
+00:01:00,020 --> 00:01:04,320
+Per object: position, heading, its trace, and moments like a turn.
+
+13
+00:01:04,720 --> 00:01:08,490
+Relation tokens record who approached whom, and when they were closest.
+
+14
+00:01:09,390 --> 00:01:14,210
+Two snowboarders. The baseline says they stay about the same distance apart.
+
+15
+00:01:14,610 --> 00:01:19,230
+With the distance trend from the graph, DynTrace answers: significantly farther apart.
+
+16
+00:01:20,130 --> 00:01:27,620
+Plugged into four open MLLMs at inference time, it lifts each one on Dyn-Bench, Qwen3-VL-8B by 5.0 points.
+
+17
+00:01:28,020 --> 00:01:31,190
+Each part helps alone; together they give the full gain.
+
+18
+00:01:32,190 --> 00:01:35,240
+Track the motion first. Then reason about it.
